@@ -27,13 +27,13 @@ public class DukesAgent {
 
     @Trigger
     public void analyzeEvent(@Valid Message prompt) {
-        System.out.println("DukesAgent analyzeEvent");
+        System.out.println("TRIGGER: DukesAgent analyzeEvent");
     }
 
     @Decision
     public Result checkJoke(Message prompt) {
 
-        System.out.println("Check for inappropriate joke");
+        System.out.println("DECISION: Check for inappropriate joke");
 
         boolean validPrompt =  !prompt.prompt().toLowerCase().contains("ducks");
 
@@ -43,7 +43,7 @@ public class DukesAgent {
     @Action
     public Answer getJoke(Message prompt) {
 
-        System.out.println("DukesAgent getJoke");
+        System.out.println("ACTION: DukesAgent getJoke");
 
         final String response = model.query(prompt.prompt());
 
@@ -53,7 +53,7 @@ public class DukesAgent {
     @Outcome
     public void finalizeResponse(Message prompt, Answer response) {
 
-        System.out.println("DukesAgent finalizeResponse");
+        System.out.println("OUTCOME: DukesAgent finalizeResponse");
 
         dukesStore.put(prompt.prompt(),response.message());
     }
