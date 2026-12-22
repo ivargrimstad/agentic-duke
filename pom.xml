@@ -173,6 +173,23 @@
                                                        flags="g"
                                                        match="([ \t]*)(&lt;jvm-options&gt;-Dfelix\.fileinstall\.poll=[0-9]+&lt;/jvm-options&gt;)(?!\s*&lt;jvm-options&gt;-Dfelix\.fileinstall\.noInitialDelay)"
                                                        replace="\1\2&#10;\1&lt;jvm-options&gt;-Dfelix.fileinstall.noInitialDelay=true&lt;/jvm-options&gt;"/>
+                                        <!--
+                                            The domain's trust store only holds GlassFish's own certificates.
+                                            Add the JDK's public CAs so outgoing HTTPS calls, such as to the
+                                            Anthropic API, can be verified.
+                                        -->
+                                        <exec executable="${java.home}/bin/keytool" failonerror="true">
+                                            <arg value="-importkeystore"/>
+                                            <arg value="-noprompt"/>
+                                            <arg value="-srckeystore"/>
+                                            <arg value="${java.home}/lib/security/cacerts"/>
+                                            <arg value="-srcstorepass"/>
+                                            <arg value="changeit"/>
+                                            <arg value="-destkeystore"/>
+                                            <arg value="${glassfish.domain}/config/cacerts.p12"/>
+                                            <arg value="-deststorepass"/>
+                                            <arg value="changeit"/>
+                                        </exec>
                                         <copy file="${project.build.directory}/${project.build.finalName}.war"
                                               todir="${glassfish.domain}/autodeploy"
                                               overwrite="true"/>
